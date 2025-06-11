@@ -3,16 +3,21 @@ const LocalStrategy = require('passport-local').Strategy;
 
 passport.use(
   'local-login',
-  new LocalStrategy((username, password, done) => {
-    if (username === 'gianluca' && password === '123') {
-      const user = {
-        id: 1,
-        username: 'gianluca',
-      };
-      return done(null, user);
+  new LocalStrategy(
+    { passReqToCallback: true },
+    (req, username, password, done) => {
+      if (username === 'gianluca' && password === '123') {
+        const user = {
+          id: 1,
+          username: 'gianluca',
+        };
+        return done(null, user);
+      }
+      return done(null, false, {
+        message: req.flash('loginFallito', 'Username o password errati'),
+      });
     }
-    return done(null, false, { message: 'Username o password errati' });
-  })
+  )
 );
 
 passport.serializeUser((user, done) => {
