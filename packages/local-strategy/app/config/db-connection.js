@@ -1,23 +1,28 @@
 const { MongoClient } = require('mongodb');
 const { EventEmitter } = require('events');
-const { DB_CONNECTION } = require('./env')
+const { DB_CONNECTION } = require('./env');
 
 class DbConnection extends EventEmitter {
-  mongoClient = new MongoClient(`${DB_CONNECTION}`);
-
-  getConnection() {
-    this.mongoClient.connect((err, mongodb) => {
-      if (err) throw err;
-      this.emit('dbConnection', {
-        db: this.mongoClient.db('passport'),
-      });
-      DbConnection.setInstance(mongodb);
-    });
+  constructor() {
+    super();
+    this.mongoClient = new MongoClient(`${DB_CONNECTION}`);
   }
 
-  static setInstance(mongodb) {
-    DbConnection.db = mongodb.db('passport');
-    DbConnection.userCollection = DbConnection.db.collection('user');
+  async getConnection() {
+    try {
+      await this.mongoClient.connect();
+      const db = this.mongoClient.db('local-strategy');
+      this.emit('dbConnection', { db });
+      DbConnection.setInstance(db);
+    } catch (err) {
+      console.error('Errore di connessione al database');
+      throw err;
+    }
+  }
+
+  static setInstance(db) {
+    DbConnection.db = db;
+    DbConnection.userCollection = db.collection('user');
   }
 }
 
