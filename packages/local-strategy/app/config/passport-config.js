@@ -1,32 +1,32 @@
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
+const DB = require('./db-connection');
+const { ObjectId } = require('mongodb');
 
 passport.use(
   'local-login',
-  new LocalStrategy((username, password, done) => {
-    if (username === 'gianluca' && password === '123') {
-      const user = {
-        id: 1,
-        username: 'gianluca',
-      };
-      return done(null, user);
-    }
-    return done(null, false, {
-      message: 'Username o password errati',
-    });
+  new LocalStrategy(async (username, password, done) => {
+    const user = await DB.userCollection.findOne({ username: username });
+    if (!user || user.password !== password)
+      return done(null, false, {
+        message: 'Username o password errati',
+      });
+    return done(null, user);
   })
 );
 
 passport.serializeUser((user, done) => {
-  done(null, user.id);
+  done(null, user._id);
 });
 
-passport.deserializeUser((id, done) => {
-  const user = {
-    id: 1,
-    username: 'gianluca',
-  };
-  done(null, user);
+passport.deserializeUser(async (id, done) => {
+  try {
+    // Sto passando una stringa "6849c6339fee5db4c52e21bd" non un numero, il warning è un falso positivo
+    const user = await DB.userCollection.findOne({ _id: new ObjectId(id) });
+    done(null, user);
+  } catch (err) {
+    done(err);
+  }
 });
 
 module.exports = passport;
