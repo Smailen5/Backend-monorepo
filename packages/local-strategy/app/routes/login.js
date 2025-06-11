@@ -4,7 +4,7 @@ const passport = require('../config/passport-config');
 
 router.get('/login', (req, res) => {
   if (req.isAuthenticated()) return res.redirect('/user/dashboard');
-  res.render('login');
+  res.render('login', { message: req.flash('loginFallito ')});
 });
 
 router.post(
@@ -12,6 +12,7 @@ router.post(
   passport.authenticate('local-login', {
     successRedirect: '/user/dashboard',
     failureRedirect: '/login',
+    failureFlash: true,
   })
 );
 
