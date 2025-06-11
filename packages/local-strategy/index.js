@@ -4,6 +4,7 @@ const passport = require('passport')
 const DbConnection = require('./app/config/db-connection')
 const { CHIAVE_SEGRETA } = require('./app/config/env')
 const checkUserLogin = require('./app/middleware/check-user-login')
+const flash = require('connect-flash')
 
 const app = express()
 const port = process.env.PORT || 3000
@@ -20,6 +21,7 @@ conn.getConnection()
 
 app.set('views', './app/views')
 app.set('view engine', 'ejs')
+app.use(flash())
 app.use(express.urlencoded({ extended: true}))
 app.use(session({
   secret: `${CHIAVE_SEGRETA}`,
