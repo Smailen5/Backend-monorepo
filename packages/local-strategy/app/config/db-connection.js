@@ -3,10 +3,7 @@ const { EventEmitter } = require('events');
 const { DB_CONNECTION } = require('./env')
 
 class DbConnection extends EventEmitter {
-  mongoClient = new MongoClient(`${DB_CONNECTION}`, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  });
+  mongoClient = new MongoClient(`${DB_CONNECTION}`);
 
   getConnection() {
     this.mongoClient.connect((err, mongodb) => {
