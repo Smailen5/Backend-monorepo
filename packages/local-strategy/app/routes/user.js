@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 router.get('/dashboard', (req, res) => {
+  // Controllo se username è null, undefined o stringa vuota per evitare errori
   const html = `<h3>Ciao ${
     !req.user.username || req.user.username.trim() === ''
       ? 'Mr. Nobody'
