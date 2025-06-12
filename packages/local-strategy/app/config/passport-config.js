@@ -10,6 +10,8 @@ passport.use(new GoogleStrategy({
   clientSecret: `${GOOGLE_CLIENT_SECRET}`,
   callbackURL: `${GOOGLE_REDIRECT_URI}`,
   responseType: 'code'
+}, ()=>{
+  console.log('Google strategy called')
 }))
 
 passport.use(
