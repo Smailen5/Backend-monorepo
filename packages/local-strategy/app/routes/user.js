@@ -3,14 +3,18 @@ const router = express.Router();
 
 router.get('/dashboard', (req, res) => {
   const html = `<h3>Ciao ${
-    req.user.username.charAt(0).toUpperCase() + req.user.username.slice(1)
+    !req.user.username || req.user.username.trim() === ''
+      ? 'Mr. Nobody'
+      : req.user.username.charAt(0).toUpperCase() + req.user.username.slice(1)
   } <br><a href='/logout'>Effettua il logout</a></h3>`;
   res.send(html);
 });
 
 router.get('/dashboard-2', (req, res) => {
   const html = `<h3>Ciao ${
-    req.user.username.charAt(0).toUpperCase() + req.user.username.slice(1)
+    !req.user.username || req.user.username.trim() === ''
+      ? 'Mr. Nobody'
+      : req.user.username.charAt(0).toUpperCase() + req.user.username.slice(1)
   } <br><a href='/logout'>Effettua il logout</a></h3>`;
   res.send(html);
 });
