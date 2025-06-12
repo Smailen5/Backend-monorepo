@@ -3,9 +3,13 @@ const router = express.Router();
 const DB = require('../config/db-connection');
 
 router.get('/dashboard', (req, res) => {
+  const successMessage = req.flash('success');
+  const errorMessage = req.flash('error');
+
   res.render('dashboard', {
     username: req.user.username,
-    message: req.flash('success') || req.flash('error'),
+    message: successMessage || errorMessage,
+    messageType: successMessage ? 'success' : 'error'
   });
 });
 
