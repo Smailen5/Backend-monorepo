@@ -48,3 +48,13 @@ h1 {
   padding: 6px 14px;
   border-radius: 20px;
 }
+
+input {
+  appearance: none;
+  border: none;
+  margin-bottom: 0.8rem;
+}
+
+input:focus-within {
+  outline: none;
+}
