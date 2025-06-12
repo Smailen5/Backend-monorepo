@@ -28,7 +28,7 @@ router.get(
   passport.authenticate('google'),
   (req, res) => {
     console.log('Siamo in Google auth redirect');
-    res.send('Login con Google effettuato con successo');
+    res.redirect('/user/dashboard');
   }
 );
 
