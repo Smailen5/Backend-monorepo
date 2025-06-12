@@ -17,8 +17,35 @@ passport.use(
       callbackURL: `${GOOGLE_REDIRECT_URI}`,
       responseType: 'code',
     },
-    () => {
-      console.log('Google strategy called');
+    async (accessToken, refreshToken, tokenID, done) => {
+      let user = await DB.userCollection.findOne({ googleID: tokenID.id });
+      if (!user) {
+        const userObj = {
+          googleID: tokenID.id,
+          username: tokenID.displayName,
+          email: tokenID.emails[0].value,
+        };
+        const newUser = await DB.userCollection.insertOne(userObj);
+        /*
+        MongoDB non ritorna piu un oggetto con ops ma un oggetto piu semplice con:
+        {
+          acknowledged: true, risposta positiva se l'utente e stato creato con successo
+          insertedId: new ObjectId('684ac82ca4a06288812d950d') id dell'utente creato nel db
+        }
+        */
+        if (newUser.acknowledged) {
+          console.log('utente creato con successo GG');
+          const userOnDB = await DB.userCollection.findOne({
+            _id: newUser.insertedId,
+          });
+          user = userOnDB;
+        } else {
+          console.error("Errore nella creazione dell'utente");
+          done(new Error("Errore nella creazione dell'utente"));
+        }
+      }
+      console.log("questo e l'utente:", user);
+      done(null, user);
     }
   )
 );
