@@ -24,7 +24,7 @@
       <h3>Benvenuto <% if (!username || username.trim()==='' ) { %>
           Mr. Nobody
           <% } else { %>
-            <%=username%>
+            <%=username.charAt(0).toUpperCase() + username.slice(1)%>
               <% } %>
       </h3>
 
