@@ -13,6 +13,18 @@ header h1 {
   margin: 0;
 }
 
+main {
+  height: calc(100vh - 34px);
+}
+
+section {
+  height: calc(100% - 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 .header-dashboard {
   display: flex;
   justify-content: space-between;
