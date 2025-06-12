@@ -10,7 +10,7 @@ router.get('/dashboard-2', (req, res) => {
 });
 
 // Aggiorna l'username dell'utente
-router.patch('/patch/user/username', async (req, res) => {
+router.patch('/username', async (req, res) => {
   const { username } = req.body;
   // Controllo se username è null, undefined o stringa vuota per evitare errori
   if (!username || username.trim() === '')
