@@ -13,25 +13,31 @@
 </head>
 
 <body>
-  <h1>Dashboard</h1>
-  <a href="/logout">Effettua il logout</a>
-  <h3>Benvenuto <% if (!username || username.trim()==='' ) { %>
-      Mr. Nobody
-      <% } else { %>
-        <%=username%>
-          <% } %>
-  </h3>
+  <div class="wrapper-dashboard">
 
-  <% if (message && message.length > 0 ) { %>
-    <p class="message <%=messageType%>">
-      <%=message%>
-    </p>
-    <% } %>
+    <header class="header-dashboard">
+      <h1>Dashboard</h1>
+      <a href="/logout">Effettua il logout</a>
+    </header>
+    
+    <h3>Benvenuto <% if (!username || username.trim()==='' ) { %>
+        Mr. Nobody
+        <% } else { %>
+          <%=username%>
+            <% } %>
+    </h3>
 
-      <form action="/user/username" method="POST">
-        <input type="text" name="username" placeholder="Inserisci il tuo username">
-        <button type="submit">Aggiorna</button>
-      </form>
+    <% if (message && message.length> 0 ) { %>
+      <p class="message <%=messageType%>">
+        <%=message%>
+      </p>
+      <% } %>
+
+        <form action="/user/username" method="POST">
+          <input type="text" name="username" placeholder="Inserisci il tuo username">
+          <button type="submit">Aggiorna</button>
+        </form>
+  </div>
 </body>
 
 </html>
