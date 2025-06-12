@@ -1,12 +1,19 @@
 const express = require('express');
 const router = express.Router();
+const DB = require('../config/db-connection');
 
 router.get('/dashboard', (req, res) => {
-  res.render('dashboard', { username: req.user.username });
+  res.render('dashboard', {
+    username: req.user.username,
+    message: req.flash('success') || req.flash('error'),
+  });
 });
 
 router.get('/dashboard-2', (req, res) => {
-  res.render('dashboard-2', { username: req.user.username });
+  res.render('dashboard-2', {
+    username: req.user.username,
+    message: req.flash('success') || req.flash('error'),
+  });
 });
 
 // Aggiorna l'username dell'utente
@@ -26,10 +33,13 @@ router.post('/username', async (req, res) => {
     { $set: { username } }
   );
   // Controllo se l'aggiornamento è stato effettuato con successo
-  if (ris.acknowledged)
-    res.status(200).json({ message: 'Username aggiornato con successo' });
-  else
-    res.status(500).json({ error: "Errore nell'aggiornamento dell'username" });
+  if (ris.acknowledged) {
+    req.flash('success', 'Username aggiornato con successo');
+    res.redirect('/user/dashboard');
+  } else {
+    req.flash('error', "Errore nell'aggiornamento dell'username");
+    res.redirect('/user/dashboard');
+  }
 });
 
 module.exports = router;
