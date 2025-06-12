@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard del sito">
+  <meta name="keywords" content="dashboard, sito, utente, admin, logout">
+  <meta name="author" content="Smailen Vargas">
+  <title>Dashboard</title>
+</head>
+
+<body>
+  <h1>Dashboard</h1>
+  <a href="/logout">Effettua il logout</a>
+  <h3>Benvenuto <% if (!username || username.trim()==='' ) { %>
+      Mr. Nobody
+      <% } else { %>
+        <%=username%>
+          <% } %>
+  </h3>
+</body>
+
+</html>
