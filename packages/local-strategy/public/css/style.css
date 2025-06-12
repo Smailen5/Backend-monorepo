@@ -97,3 +97,12 @@ button[type='submit']:hover {
   border: 1px solid var(--color-main);
   cursor: pointer;
 }
+
+#social-login {
+  margin-top: 25px;
+}
+
+#social-login h3 {
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
