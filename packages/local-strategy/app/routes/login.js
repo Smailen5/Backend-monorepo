@@ -23,6 +23,15 @@ router.get(
   })
 );
 
+router.get(
+  '/google-auth-redirect',
+  passport.authenticate('google'),
+  (req, res) => {
+    console.log('Siamo in Google auth redirect');
+    res.send('Login con Google effettuato con successo');
+  }
+);
+
 router.get('/logout', (req, res) => {
   req.logout((err) => {
     if (err) return next(err);
