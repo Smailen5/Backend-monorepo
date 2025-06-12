@@ -63,3 +63,14 @@ input::placeholder {
   color: var(--color-gray-dark);
   font-size: 0.8rem;
 }
+
+input[type='text'],
+input[type='password'] {
+  border-bottom: 1px dashed var(--color-gray);
+  width: 100%;
+  display: block;
+  height: auto;
+  color: var(--color-main);
+  font-weight: bold;
+  padding: 0.8rem;
+}
