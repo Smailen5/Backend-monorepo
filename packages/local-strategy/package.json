@@ -4,7 +4,8 @@
   "description": "Login con passport e autenticazione google",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon index.js -e js,ejs"
+    "dev": "nodemon index.js -e js,ejs",
+    "release": "standard-version"
   },
   "keywords": [],
   "author": "Smailen Vargas",
