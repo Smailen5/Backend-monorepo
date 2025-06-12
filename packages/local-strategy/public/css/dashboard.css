@@ -7,6 +7,9 @@
 
 header {
   margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 header h1 {
@@ -22,11 +25,5 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-}
-
-.header-dashboard {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
 }
