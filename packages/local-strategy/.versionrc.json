@@ -1,0 +1,17 @@
+{
+  "types": [
+    {
+      "type": "feat",
+      "section": "Features",
+      "hidden": false
+    },
+    {
+      "type": "fix",
+      "section": "Bug Fixes",
+      "hidden": false
+    }
+  ],
+  "commitUrlFormat": "https://github.com/Smailen5/local-strategy/commit/{{hash}}",
+  "compareUrlFormat": "https://github.com/Smailen5/local-strategy/compare/{{previousTag}}...{{currentTag}}",
+  "issueUrlFormat": "https://github.com/Smailen5/local-strategy/issues/{{id}}"
+}
