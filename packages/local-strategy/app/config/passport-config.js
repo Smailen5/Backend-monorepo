@@ -3,12 +3,12 @@ const LocalStrategy = require('passport-local').Strategy;
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const DB = require('./db-connection');
 const { ObjectId } = require('mongodb');
-const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } = require('./env')
+const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI } = require('./env')
 
 passport.use(new GoogleStrategy({
   clientID: `${GOOGLE_CLIENT_ID}`,
   clientSecret: `${GOOGLE_CLIENT_SECRET}`,
-  callbackURL: '',
+  callbackURL: `${GOOGLE_REDIRECT_URI}`,
   responseType: 'code'
 }))
 
