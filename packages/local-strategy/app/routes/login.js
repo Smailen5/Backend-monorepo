@@ -16,6 +16,13 @@ router.post(
   })
 );
 
+router.get(
+  '/google-auth',
+  passport.authenticate('google', {
+    scope: ['openid', 'email'],
+  })
+);
+
 router.get('/logout', (req, res) => {
   req.logout((err) => {
     if (err) return next(err);
