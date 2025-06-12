@@ -19,6 +19,17 @@
         <%=username%>
           <% } %>
   </h3>
+
+  <% if (message && message.length > 0 ) { %>
+    <p>
+      <%=message%>
+    </p>
+    <% } %>
+
+      <form action="/user/username" method="POST">
+        <input type="text" name="username" placeholder="Inserisci il tuo username">
+        <button type="submit">Aggiorna</button>
+      </form>
 </body>
 
 </html>
