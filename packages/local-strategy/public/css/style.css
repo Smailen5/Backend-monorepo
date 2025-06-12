@@ -34,3 +34,8 @@ h1 {
   color: var(--color-gray-dark);
   margin-bottom: 30px;
 }
+
+#wrapper-login {
+  width: 400px;
+  padding: 38px 24px;
+}
