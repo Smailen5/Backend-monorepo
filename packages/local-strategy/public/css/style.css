@@ -58,3 +58,8 @@ input {
 input:focus-within {
   outline: none;
 }
+
+input::placeholder {
+  color: var(--color-gray-dark);
+  font-size: 0.8rem;
+}
