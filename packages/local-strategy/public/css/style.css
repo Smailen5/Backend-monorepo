@@ -60,7 +60,7 @@ input:focus-within {
 }
 
 input::placeholder {
-  color: var(--color-gray-dark);
+  color: var(--color-gray);
   font-size: 0.8rem;
 }
 
