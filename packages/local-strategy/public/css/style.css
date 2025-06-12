@@ -115,3 +115,8 @@ button[type='submit']:hover {
   padding: 1rem;
   transition: all .3s ease-out;
 }
+
+#social-login a:hover {
+  color: var(--color-main);
+  border: 1px solid var(--color-main) ;
+}
