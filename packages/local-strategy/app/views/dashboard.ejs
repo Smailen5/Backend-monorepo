@@ -28,16 +28,18 @@
               <% } %>
       </h3>
 
-      <% if (message && message.length> 0 ) { %>
-        <p class="message <%=messageType%>">
-          <%=message%>
-        </p>
-        <% } %>
+      <section>
+        <% if (message && message.length> 0 ) { %>
+          <p class="message <%=messageType%>">
+            <%=message%>
+          </p>
+          <% } %>
 
-          <form action="/user/username" method="POST">
-            <input type="text" name="username" placeholder="Inserisci il tuo username">
-            <button type="submit">Aggiorna</button>
-          </form>
+            <form action="/user/username" method="POST">
+              <input type="text" name="username" placeholder="Inserisci il tuo username">
+              <button type="submit">Aggiorna</button>
+            </form>
+      </section>
     </main>
   </div>
 </body>
