@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  packages/auth-local:
+  packages/local-strategy:
     dependencies:
       connect-flash:
         specifier: ^0.1.1
