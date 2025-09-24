@@ -9,7 +9,7 @@
     "lint": "pnpm -r lint",
     "clean": "pnpm -r clean",
     "version-packages": "changeset version",
-    "dev:local-strategy": "pnpm -F local-strategy dev"
+    "dev:auth-local": "pnpm -F auth-local dev"
   },
   "keywords": [],
   "author": "Smailen Vargas",
