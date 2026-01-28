@@ -1,0 +1,6 @@
+# Ingora cartelle
+node_modules
+.vscode
+
+# Ignora file sensibili
+.env
