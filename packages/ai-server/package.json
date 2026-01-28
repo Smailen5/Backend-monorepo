@@ -1,13 +1,15 @@
 {
   "name": "ai-server",
   "version": "0.0.1",
-  "description": "",
+  "description": "Bridge tra frontend Netlify e IA locale",
+  "private": true,
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Smailen Vargas",
   "license": "ISC",
   "dependencies": {
     "axios": "^1.13.4",
